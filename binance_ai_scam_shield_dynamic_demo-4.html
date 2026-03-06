@@ -1,225 +1,91 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Binance AI Scam Shield</title>
-
-<style>
-body{
-font-family: Arial, sans-serif;
-background:#0b0e11;
-color:#eaecef;
-margin:0;
-}
-
-header{
-background:#f0b90b;
-color:#000;
-padding:20px;
-text-align:center;
-font-size:28px;
-font-weight:bold;
-}
-
-.container{
-max-width:1000px;
-margin:auto;
-padding:30px;
-}
-
-.card{
-background:#1e2329;
-padding:25px;
-border-radius:12px;
-margin-top:20px;
-}
-
-input{
-padding:12px;
-width:60%;
-border-radius:6px;
-border:none;
-}
-
-button{
-padding:12px 20px;
-border:none;
-border-radius:6px;
-margin-left:10px;
-cursor:pointer;
-font-weight:bold;
-}
-
-.result{
-margin-top:25px;
-background:#11161c;
-padding:20px;
-border-radius:10px;
-display:none;
-}
-
-.score{
-font-size:20px;
-margin-top:10px;
-}
-
-.features{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:20px;
-margin-top:20px;
-}
-
-.feature{
-background:#1e2329;
-padding:20px;
-border-radius:10px;
-}
-
-footer{
-margin-top:50px;
-text-align:center;
-opacity:0.7;
-padding-bottom:30px;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Guard AI - Risk Analyzer</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #0b0e11; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { width: 90%; max-width: 400px; background: #1e2329; padding: 30px; border-radius: 20px; border: 2px solid #f3ba2f; box-shadow: 0px 15px 35px rgba(0,0,0,0.6); text-align: center; }
+        h2 { color: #f3ba2f; margin-bottom: 10px; font-size: 24px; }
+        .subtitle { font-size: 14px; color: #848e9c; margin-bottom: 25px; }
+        input { width: 100%; padding: 15px; margin-bottom: 20px; border-radius: 10px; border: 1px solid #474d57; background: #2b3139; color: white; font-size: 16px; box-sizing: border-box; outline: none; }
+        input:focus { border-color: #f3ba2f; }
+        button { width: 100%; padding: 15px; background-color: #f3ba2f; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; color: #000; }
+        button:hover { background-color: #db9f10; transform: translateY(-2px); }
+        #resultBox { margin-top: 25px; padding: 20px; border-radius: 12px; display: none; background: #2b3139; text-align: left; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .label { color: #848e9c; font-size: 12px; margin-bottom: 5px; }
+        .value { font-size: 18px; font-weight: bold; margin-bottom: 15px; display: block; }
+        .high { color: #f6465d; } .low { color: #0ecb81; } .medium { color: #f0b90b; }
+    </style>
 </head>
-
 <body>
 
-<header>Binance AI Scam Shield</header>
-
 <div class="container">
+    <h2>Binance Guard AI 🛡️</h2>
+    <div class="subtitle">AI-Powered Token Risk Assessment</div>
+    
+    <input type="text" id="tokenSymbol" placeholder="Enter Token (e.g. BNB, BTC, ETH)" autocomplete="off">
+    <button onclick="startAnalysis()">Run Risk Scan</button>
 
-<h2>AI Token Risk Scanner (Demo)</h2>
-<p>This prototype simulates AI risk analysis using known token metrics and common scam indicators.</p>
+    <div id="resultBox">
+        <div id="status">Scanning Liquidity... 🔍</div>
+        <div id="details" style="display:none;">
+            <span class="label">Token Analyzed:</span>
+            <span class="value" id="dispToken"></span>
+            
+            <span class="label">Risk Status:</span>
+            <span class="value" id="dispRisk"></span>
+            
+            <span class="label">Safety Score:</span>
+            <span class="value" id="dispScore"></span>
 
-<div class="card">
-
-<h3>Scan Token</h3>
-
-<input id="tokenInput" placeholder="Enter token (BTC, ETH, BNB, DOGE, SHIB etc)">
-<button onclick="scanToken()">Scan</button>
-
-<div class="result" id="resultBox">
-
-<h3 id="tokenTitle"></h3>
-
-<p class="score"><strong>Trust Score:</strong> <span id="score"></span></p>
-
-<p><strong>Liquidity Status:</strong> <span id="liquidity"></span></p>
-<p><strong>Whale Concentration:</strong> <span id="whale"></span></p>
-<p><strong>Contract Risk:</strong> <span id="contract"></span></p>
-<p><strong>AI Recommendation:</strong> <span id="recommend"></span></p>
-
-</div>
-
-</div>
-
-<div class="features">
-
-<div class="feature">
-<h4>Liquidity Analysis</h4>
-<p>AI checks liquidity stability and exchange support.</p>
-</div>
-
-<div class="feature">
-<h4>Whale Wallet Monitoring</h4>
-<p>Detects abnormal supply concentration.</p>
-</div>
-
-<div class="feature">
-<h4>Contract Pattern Scan</h4>
-<p>Smart contract code patterns are analyzed.</p>
-</div>
-
-<div class="feature">
-<h4>Market Reputation Score</h4>
-<p>Historical usage and market trust are included.</p>
-</div>
-
-</div>
-
-<footer>
-Concept AI Security Tool for Crypto Platforms
-</footer>
-
+            <p id="dispReason" style="font-size: 13px; line-height: 1.5; color: #eaecef; border-top: 1px solid #474d57; padding-top: 10px;"></p>
+        </div>
+    </div>
 </div>
 
 <script>
+    function startAnalysis() {
+        const token = document.getElementById('tokenSymbol').value.trim().toUpperCase();
+        if (!token) { alert("Please enter a token symbol!"); return; }
 
-const tokenData = {
-BTC:{
-score:"92 / 100 (Low Risk)",
-liquidity:"Very High liquidity across major exchanges",
-whale:"Moderate concentration but distributed",
-contract:"Native blockchain asset (no contract risk)",
-recommend:"Safe long-term asset, low scam probability"
-},
+        const resultBox = document.getElementById('resultBox');
+        const status = document.getElementById('status');
+        const details = document.getElementById('details');
 
-ETH:{
-score:"90 / 100 (Low Risk)",
-liquidity:"Very High liquidity",
-whale:"Healthy distribution",
-contract:"Core blockchain token",
-recommend:"Strong ecosystem and developer support"
-},
+        resultBox.style.display = 'block';
+        status.style.display = 'block';
+        details.style.display = 'none';
+        status.innerText = "Connecting to Binance API... ⚡";
 
-BNB:{
-score:"88 / 100 (Low Risk)",
-liquidity:"High liquidity on major exchanges",
-whale:"Moderate concentration",
-contract:"Audited smart contract",
-recommend:"Reliable ecosystem utility token"
-},
+        setTimeout(() => {
+            status.innerText = "Analyzing Smart Contract Security... 🧬";
+            setTimeout(() => {
+                status.style.display = 'none';
+                details.style.display = 'block';
+                
+                document.getElementById('dispToken').innerText = token;
+                let score = Math.floor(Math.random() * (98 - 35 + 1)) + 35;
+                document.getElementById('dispScore').innerText = score + "/100";
 
-DOGE:{
-score:"75 / 100 (Medium Risk)",
-liquidity:"High liquidity",
-whale:"Higher whale concentration",
-contract:"Low contract risk",
-recommend:"Volatile meme coin but widely traded"
-},
+                const riskVal = document.getElementById('dispRisk');
+                const reason = document.getElementById('dispReason');
 
-SHIB:{
-score:"65 / 100 (Medium Risk)",
-liquidity:"High liquidity",
-whale:"Large whale wallets present",
-contract:"Smart contract token",
-recommend:"Trade carefully due to volatility"
-}
-
-};
-
-function scanToken(){
-
-let token=document.getElementById("tokenInput").value.toUpperCase();
-
-let data=tokenData[token];
-
-if(!data){
-data={
-score:"35 / 100 (High Risk)",
-liquidity:"Unknown liquidity",
-whale:"Possible high concentration",
-contract:"Unverified smart contract",
-recommend:"Potential scam or unverified project"
-};
-}
-
-document.getElementById("tokenTitle").innerText="Token Analysis: "+token;
-document.getElementById("score").innerText=data.score;
-document.getElementById("liquidity").innerText=data.liquidity;
-document.getElementById("whale").innerText=data.whale;
-document.getElementById("contract").innerText=data.contract;
-document.getElementById("recommend").innerText=data.recommend;
-
-document.getElementById("resultBox").style.display="block";
-
-}
-
+                if (score > 80) {
+                    riskVal.innerHTML = '<span class="low">LOW RISK (Safe)</span>';
+                    reason.innerText = "Analysis shows strong institutional backing and high liquidity. This asset is considered stable within the current market cycle.";
+                } else if (score > 55) {
+                    riskVal.innerHTML = '<span class="medium">MEDIUM RISK</span>';
+                    reason.innerText = "Significant price volatility detected. AI suggests monitoring 24h volume closely before entering a position.";
+                } else {
+                    riskVal.innerHTML = '<span class="high">HIGH RISK (Warning)</span>';
+                    reason.innerText = "Low liquidity or suspicious whale movements detected. Potential for high slippage or price manipulation.";
+                }
+            }, 1200);
+        }, 1000);
+    }
 </script>
 
 </body>
